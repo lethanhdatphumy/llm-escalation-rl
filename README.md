@@ -1,5 +1,9 @@
 # Learning When to Escalate: RL for Cost-Aware LLM Cascades
 
+Thanh Dat Le, Khoury College of Computer Sciences, Northeastern University · le.thanhd@northeastern.edu
+
+Repository: https://github.com/lethanhdatphumy/llm-escalation-rl
+
 Course project (Reinforcement Learning, Khoury College, Northeastern University).
 
 An agent answers each question with a three-tier cascade of Gemma models and decides, step by step, whether to
