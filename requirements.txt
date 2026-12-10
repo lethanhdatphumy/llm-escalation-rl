@@ -1,0 +1,10 @@
+datasets
+google-genai
+gymnasium
+matplotlib
+numpy
+pytest
+python-dotenv
+sentence-transformers
+torch
+scikit-learn

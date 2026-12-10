@@ -1,0 +1,46 @@
+# Project config. Read with collect/config.py (stdlib tomllib, no extra deps).
+
+seed = 42
+
+[retry]
+max_retries_per_tier = 2      # K: extra samples allowed at one tier (agent budget)
+samples_per_pair = 4          # cached samples per (question, tier); must be >= 1 + K
+
+[data]
+gsm8k_n = 750                 # questions drawn from GSM8K test
+arc_n = 750                   # questions drawn from ARC-Challenge test
+mmlu_n = 300                  # held-out transfer set (never used for training)
+split = [0.70, 0.15, 0.15]    # train / val / test, split BY QUESTION
+
+[generation]
+temperature = 0.7             # fixed for every tier and sample
+max_output_tokens = 768       # hard cap on reply length (512 cut off ~2-4% of pilot replies)
+
+# Tiers ordered cheapest -> strongest. Prices are USD per 1M tokens.
+# Prices are PROXIES (no real bill): price_in = 0.05 * TOTAL params (billions),
+# price_out = 4 * price_in, applied the same way to every tier.
+# (Total, not active, params: the 26B MoE activates only ~3.8B per token, which
+# would price it level with the 4B tier; serving cost tracks total size.)
+[[tiers]]
+name = "small"
+model = "gemma3:1b"             # Ollama tag; check with `ollama list`
+backend = "ollama"
+price_in = 0.05
+price_out = 0.20
+
+[[tiers]]
+name = "medium"
+model = "gemma3:4b"             # Ollama tag; run `ollama pull gemma3:4b`
+backend = "ollama"
+price_in = 0.20
+price_out = 0.80
+
+[[tiers]]
+name = "large"
+model = "gemma-4-26b-a4b-it"           # from client.models.list(); more stable than 31B in testing
+backend = "gemini"
+price_in = 1.30
+price_out = 5.20
+rpm = 30
+rpd = 14400
+# tpm = ...                     # fill in from the Gemini API docs

@@ -1,0 +1,18 @@
+  dqn trained in 81s
+  ppo trained in 29s
+lambda=10.0: done in 157s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json
+  dqn trained in 74s
+  ppo trained in 26s
+lambda=30.0: done in 147s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json
+  dqn trained in 66s
+  ppo trained in 24s
+lambda=100.0: done in 137s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json
+  dqn trained in 63s
+  ppo trained in 23s
+lambda=300.0: done in 132s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json
+  dqn trained in 74s
+  ppo trained in 161s
+lambda=1000.0: done in 281s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json
+  dqn trained in 106s
+  ppo trained in 68s
+lambda=3000.0: done in 443s -> /Users/admin/PycharmProjects/llm-escalation-rl/results/results.json

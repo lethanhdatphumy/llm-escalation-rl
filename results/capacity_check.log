@@ -1,0 +1,16 @@
+{'algo': 'dqn', 'lam': 100.0, 'seed': 0, 'val_ret': 0.8210765714285715, 'test_ret': 0.7802923672566372, 'transfer_ret': 0.6033287333333334}
+{'algo': 'dqn', 'lam': 100.0, 'seed': 1, 'val_ret': 0.8258362544642857, 'test_ret': 0.797926924778761, 'transfer_ret': 0.5842022133333333}
+{'algo': 'dqn', 'lam': 100.0, 'seed': 2, 'val_ret': 0.8251014977678571, 'test_ret': 0.7741629800884955, 'transfer_ret': 0.5848400116666667}
+  dqn lambda=100.0 done in 474s
+{'algo': 'ppo', 'lam': 100.0, 'seed': 0, 'val_ret': 0.8249782812500001, 'test_ret': 0.798938924778761, 'transfer_ret': 0.59711137}
+{'algo': 'ppo', 'lam': 100.0, 'seed': 1, 'val_ret': 0.8423799642857143, 'test_ret': 0.8348032477876106, 'transfer_ret': 0.6060027333333333}
+{'algo': 'ppo', 'lam': 100.0, 'seed': 2, 'val_ret': 0.8370049821428571, 'test_ret': 0.8117266725663717, 'transfer_ret': 0.6050534866666667}
+  ppo lambda=100.0 done in 94s
+{'algo': 'dqn', 'lam': 3000.0, 'seed': 0, 'val_ret': 0.41711455357142857, 'test_ret': 0.35244880530973455, 'transfer_ret': 0.1877261}
+{'algo': 'dqn', 'lam': 3000.0, 'seed': 1, 'val_ret': 0.40455839285714285, 'test_ret': 0.3183175, 'transfer_ret': 0.12389191666666663}
+{'algo': 'dqn', 'lam': 3000.0, 'seed': 2, 'val_ret': 0.3819172098214285, 'test_ret': 0.34946862831858405, 'transfer_ret': 0.18346208333333333}
+  dqn lambda=3000.0 done in 353s
+{'algo': 'ppo', 'lam': 3000.0, 'seed': 0, 'val_ret': 0.4753418750000001, 'test_ret': 0.39074977876106193, 'transfer_ret': 0.1904303}
+{'algo': 'ppo', 'lam': 3000.0, 'seed': 1, 'val_ret': 0.46359950892857144, 'test_ret': 0.40234026548672563, 'transfer_ret': 0.1616689333333333}
+{'algo': 'ppo', 'lam': 3000.0, 'seed': 2, 'val_ret': 0.46464459821428566, 'test_ret': 0.40141849557522125, 'transfer_ret': 0.1866918}
+  ppo lambda=3000.0 done in 79s

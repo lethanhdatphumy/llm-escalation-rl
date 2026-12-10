@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learning When to Escalate</title>
+<style>
+  /* Resize: change --w/--h and @page together.
+     Logos: drop PNG/SVG files into poster/logos/ with the names used below; until then text badges show. */
+  @page { size: 36in 24in; margin: 0; }
+  :root { --w:36in; --h:24in; --navy:#1a2a5e; --navy2:#2b4a9a; --red:#c8102e; --gold:#e8a317;
+          --ink:#111827; --muted:#4b5563; --card:#fff; --bg:#eef1f7; --line:#d5dbe8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:#777; }
+  .poster { width:var(--w); height:var(--h); background:var(--bg); color:var(--ink);
+            font-family:"Times New Roman",Times,"Liberation Serif",serif;
+            display:flex; flex-direction:column; overflow:hidden; }
+
+  /* header */
+  header { background:linear-gradient(100deg,var(--navy) 0%,var(--navy2) 100%); color:#fff;
+           padding:.4in .8in .35in; display:grid; grid-template-columns:2.6in 1fr 2.6in; align-items:center; gap:.4in;
+           border-bottom:.12in solid var(--red); }
+  header h1 { margin:0; font-size:56pt; line-height:1.08; text-align:center; }
+  header .by { margin:.15in 0 0; text-align:center; font-size:30pt; }
+  header .by i { display:block; font-size:24pt; opacity:.85; margin-top:.03in; }
+  .hlogo { height:1.7in; display:flex; align-items:center; justify-content:center; }
+  .hlogo img { max-width:100%; max-height:100%; }
+  .badge { display:inline-flex; align-items:center; justify-content:center; text-align:center; font-family:Arial,sans-serif;
+           font-weight:700; border-radius:.14in; }
+  .hlogo .badge { width:100%; height:100%; background:rgba(255,255,255,.14); border:3px solid rgba(255,255,255,.5);
+                  font-size:20pt; padding:.1in; }
+
+  /* key stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:.3in; padding:.3in .8in 0; }
+  .stat { background:var(--card); border-radius:.16in; border-top:.09in solid var(--red); text-align:center;
+          padding:.1in .15in; box-shadow:0 .03in .1in rgba(0,0,0,.12); }
+  .stat b { display:block; font-size:44pt; color:var(--navy); line-height:1.1; }
+  .stat span { font-size:21pt; color:var(--muted); }
+
+  /* body */
+  main { flex:1; display:grid; grid-template-columns:1fr 1.08fr 1fr; gap:.3in; padding:.3in .8in .25in; min-height:0; }
+  .col { display:flex; flex-direction:column; gap:.25in; min-height:0; }
+  .card { background:var(--card); border-radius:.16in; padding:0 .3in .22in; box-shadow:0 .03in .1in rgba(0,0,0,.12); overflow:hidden; }
+  .card.fill { flex:1; }
+  h2 { margin:0 -.3in .14in; padding:.08in .3in; background:var(--navy); color:#fff; font-size:34pt;
+       border-left:.14in solid var(--red); }
+  h2 .n { color:var(--gold); margin-right:.12in; }
+  p, li { font-size:28pt; line-height:1.3; margin:.06in 0; }
+  ul { padding-left:.36in; margin:.04in 0; }
+  li::marker { color:var(--red); }
+  code { font-family:Menlo,monospace; font-size:.85em; background:#eef1f7; padding:0 .06in; border-radius:.05in; }
+  ul.c li { font-size:25pt; }
+  main > .col:first-child p, main > .col:first-child li { font-size:23.5pt; line-height:1.24; }
+  main > .col:first-child .card { padding-bottom:.14in; }
+  main > .col:first-child { gap:.18in; }
+  .ex { font-size:23pt !important; background:#fff6e0; border-left:.08in solid var(--gold); padding:.06in .15in; }
+  ul.how { list-style:none; padding-left:0; }
+  ul.how li { font-size:22pt !important; margin:.05in 0; line-height:1.2; }
+  .tag { display:inline-block; min-width:1.35in; text-align:center; background:var(--navy); color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:17pt; border-radius:.08in; padding:.02in .08in; margin-right:.08in; }
+  .eq { text-align:center; font-size:34pt; font-style:italic; margin:.1in 0; padding:.1in; background:#fff6e0;
+        border:2px solid var(--gold); border-radius:.12in; }
+  img.fig { width:100%; display:block; }
+  figcaption { font-size:21pt; color:var(--muted); margin-top:.05in; }
+  figcaption b { color:var(--ink); }
+  figure { margin:.08in 0 0; }
+
+  /* tiers with logo slots */
+  .tiers { display:flex; align-items:stretch; gap:.08in; margin:.12in 0; }
+  .tier { flex:1; text-align:center; border-radius:.12in; padding:.1in .08in; color:#fff; font-family:Arial,sans-serif; }
+  .tier:nth-child(1) { background:#5b8def; } .tier:nth-child(3) { background:#2b4a9a; } .tier:nth-child(5) { background:#1a2a5e; }
+  .tier .lg { height:.75in; display:flex; align-items:center; justify-content:center; margin-bottom:.05in; }
+  .tier .lg img { max-height:100%; max-width:80%; background:#fff; border-radius:.08in; padding:.05in; }
+  .tier .lg .badge { background:rgba(255,255,255,.2); width:.75in; height:.75in; border-radius:50%; font-size:22pt; }
+  .tier b { display:block; font-size:25pt; }
+  .tier small { font-size:19pt; opacity:.92; }
+  .arrow { align-self:center; font-size:30pt; color:var(--red); font-weight:700; }
+
+  .actions { display:flex; gap:.12in; margin:.1in 0; }
+  .actions div { flex:1; border-radius:.1in; padding:.08in .1in; font-size:21pt; text-align:center; background:#eef1f7; border-bottom:.07in solid var(--navy); }
+  .actions b { display:block; font-size:26pt; font-family:Menlo,monospace; color:var(--navy); }
+  .actions div:nth-child(2) { border-color:var(--gold); } .actions div:nth-child(3) { border-color:var(--red); }
+
+  table { width:100%; border-collapse:collapse; font-size:26pt; margin:.08in 0; }
+  th { background:var(--navy); color:#fff; padding:.06in .1in; text-align:right; }
+  td { padding:.05in .1in; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#f6f8fc; }
+  tr.best td { background:#fde8ec; font-weight:700; color:var(--red); }
+  caption { caption-side:bottom; font-size:21pt; color:var(--muted); text-align:left; padding-top:.05in; }
+
+  .built { display:flex; gap:.12in; flex-wrap:wrap; align-items:center; margin-top:.1in; }
+  .built .tool { height:.7in; display:flex; align-items:center; }
+  .built .tool img { max-height:100%; }
+  .built .badge { background:#eef1f7; color:var(--navy); border:2px solid var(--line); padding:.08in .2in; font-size:19pt; }
+
+  footer { background:var(--navy); color:#dfe6f7; padding:.12in .8in; font-size:20pt; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <div class="hlogo"><img src="logos/northeastern.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>Northeastern<br>University</span>'"></div>
+    <div>
+      <h1>Learning When to Escalate: Reinforcement Learning for Cost-Aware LLM Cascades</h1>
+      <p class="by">Thanh Dat Le<i>Khoury College of Computer Sciences, Northeastern University</i></p>
+    </div>
+    <div class="hlogo"><img src="logos/gemma.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>Gemma<br>models</span>'"></div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>1,800</b><span>questions (GSM8K, ARC, MMLU)</span></div>
+    <div class="stat"><b>21,600</b><span>cached LLM responses</span></div>
+    <div class="stat"><b>+0.051</b><span>PPO over best fixed model at &lambda;=3000</span></div>
+    <div class="stat"><b>0.03&ndash;0.16</b><span>return gap left to the oracle</span></div>
+  </div>
+
+  <main>
+    <div class="col">
+      <div class="card" style="padding-top:.2in;background:#f9fafe">
+        <p style="margin:0;font-size:22.5pt !important;line-height:1.22"><b style="color:var(--navy)">Abstract.</b> A cascade of language models asks a cheap model first and pays for a larger one only when needed.
+           We cast the cascade as an MDP with STOP, RETRY and ESCALATE actions and train DQN and PPO agents
+           against a cache of precomputed responses, with a cost weight &lambda; in the reward. Learned agents
+           match or slightly beat the best fixed model on test and far outperform confidence-threshold rules,
+           but they do not transfer reliably to the held-out MMLU set.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">1</span>Introduction</h2>
+        <p>Large LLMs are accurate but expensive; small ones are cheap but often wrong.
+           <b>Can an RL agent learn when to stop and when to escalate</b>, using only the question and the answers seen so far?</p>
+        <div class="tiers">
+          <div class="tier"><div class="lg"><img src="logos/gemma.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>G</span>'"></div><b>Small</b><small>Gemma 3 1B</small></div>
+          <span class="arrow">&rarr;</span>
+          <div class="tier"><div class="lg"><img src="logos/gemma.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>G</span>'"></div><b>Medium</b><small>Gemma 3 4B</small></div>
+          <span class="arrow">&rarr;</span>
+          <div class="tier"><div class="lg"><img src="logos/gemma.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>G</span>'"></div><b>Large</b><small>Gemma 4 26B-A4B</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">2</span>Method</h2>
+        <p>One episode is one question. At each step the agent picks:</p>
+        <div class="actions">
+          <div><b>STOP</b>submit the majority answer</div>
+          <div><b>RETRY</b>ask same model again (a vote, max 2)</div>
+          <div><b>ESCALATE</b>move up a model, pay more</div>
+        </div>
+        <ul>
+          <li><b>State (392-d):</b> question embedding, tier, retries, answer agreement, cost so far.</li>
+          <li><b>Reward:</b> &minus;&lambda;&middot;cost per new sample, +1 if the final answer is correct.</li>
+        </ul>
+        <div class="eq">return = 1[correct] &minus; &lambda; &middot; total cost</div>
+        <p>The agent also <b>chooses the starting tier</b>; illegal actions are masked.</p>
+      </div>
+
+      <div class="card fill">
+        <h2><span class="n">2.1</span>How the agents decide</h2>
+        <p class="ex"><b>Example:</b> the small model answers &ldquo;12&rdquo;, then &ldquo;7&rdquo;. They disagree. What now?</p>
+        <ul class="how">
+          <li><span class="tag">Threshold</span> fixed rule: answers disagree, so <b>ESCALATE</b>.</li>
+          <li><span class="tag">LinUCB</span> picks <b>one model up front</b> from the question embedding: a linear score per model plus a bonus for models it has tried little.</li>
+          <li><span class="tag">DQN</span> learns a <b>score (Q-value) per action</b>, e.g. STOP 0.45, RETRY 0.46, ESCALATE 0.82, and takes the highest.</li>
+          <li><span class="tag">PPO</span> learns <b>action probabilities</b>, e.g. 10% / 10% / 80%, and nudges them toward actions that beat expectations (clipped, so updates stay small).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2><span class="n">3</span>Experimental Setup</h2>
+        <ul>
+          <li><b>Data:</b> GSM8K (750), ARC (750), MMLU (300). MMLU is held out as a transfer set.</li>
+          <li><b>Cached replay:</b> 4 samples per question and tier, collected once. No API calls during RL.</li>
+          <li><b>Splits:</b> 70/15/15 by question (seed 42). Tune on validation, report test once.</li>
+          <li><b>Cost:</b> proxy token prices scaled by model size.</li>
+          <li><b>Single-model accuracy</b> (GSM8K / ARC / MMLU): small 52/42/35%, medium 86/79/60%, large 96/96/84%.</li>
+          <li><b>Baselines:</b> always-tier, agreement threshold, oracle (reads labels).</li>
+        </ul>
+        <div class="built">
+          <b style="font-family:Arial;font-size:19pt;color:var(--muted)">Built with</b>
+          <span class="tool"><img src="logos/ollama.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>Ollama</span>'"></span>
+          <span class="tool"><img src="logos/huggingface.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>Hugging Face</span>'"></span>
+          <span class="tool"><img src="logos/pytorch.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>PyTorch</span>'"></span>
+          <span class="tool"><img src="logos/gymnasium.png" alt="" onerror="this.outerHTML='<span class=&quot;badge&quot;>Gymnasium</span>'"></span>
+        </div>
+      </div>
+
+      <div class="card fill">
+        <h2><span class="n">4</span>Results</h2>
+        <figure>
+          <img class="fig" src="fig_pareto.png" alt="Accuracy versus cost on test">
+          <figcaption><b>Figure 1.</b> Accuracy vs. cost on test. Each curve sweeps &lambda; from 10 to 3000; up and left is better.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="padding-top:.15in">
+        <table>
+          <tr><th>Method</th><th>&lambda;=10</th><th>100</th><th>1000</th><th>3000</th></tr>
+          <tr><td>Always small</td><td>0.447</td><td>0.443</td><td>0.411</td><td>0.339</td></tr>
+          <tr><td>Always medium</td><td>0.798</td><td>0.783</td><td>0.631</td><td>0.294</td></tr>
+          <tr><td>Always large</td><td>0.950</td><td>0.812</td><td>&minus;0.576</td><td>&minus;3.658</td></tr>
+          <tr><td>Threshold</td><td>0.683</td><td>0.627</td><td>0.377</td><td>0.230</td></tr>
+          <tr><td>LinUCB</td><td>0.899</td><td>0.813</td><td>0.633</td><td>0.349</td></tr>
+          <tr><td>DQN</td><td>0.915</td><td>0.805</td><td>0.598</td><td>0.325</td></tr>
+          <tr class="best"><td>PPO</td><td>0.948</td><td>0.828</td><td>0.637</td><td>0.390</td></tr>
+          <tr><td>Oracle</td><td>0.976</td><td>0.933</td><td>0.736</td><td>0.549</td></tr>
+          <caption><b>Table 1.</b> Mean return on the test split.</caption>
+        </table>
+      </div>
+
+      <div class="card">
+        <figure style="margin:.12in 0 0">
+          <img class="fig" src="fig_transfer.png" alt="Return versus lambda on MMLU">
+          <figcaption><b>Figure 2.</b> Return vs. &lambda; on MMLU, never used for training or tuning.</figcaption>
+        </figure>
+      </div>
+
+      <div class="card fill">
+        <h2><span class="n">5</span>Conclusions</h2>
+        <ul class="c">
+          <li>PPO <b>matches or slightly beats the best fixed tier</b> at every &lambda; on test; the largest gain is +0.051 at &lambda;=3000.</li>
+          <li>All learned agents beat threshold rules by a wide margin.</li>
+          <li>On MMLU, PPO falls behind the best fixed tier at &lambda;=30, 100 and 3000; LinUCB and DQN collapse at &lambda;=3000.</li>
+          <li>Voting adds only 0.2&ndash;1.6 points, so RETRY is rarely worth its cost.</li>
+        </ul>
+        <p style="font-size:20pt;color:var(--muted)"><i>Limitations:</i> small test set (&plusmn;0.03); differences under 0.02 are within noise; best of 3 seeds chosen on validation.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Code, response cache and results: llm-escalation-rl</span>
+    <span>LLM-assisted code is disclosed in LLM_USAGE.md</span>
+  </footer>
+</div>
+</body>
+</html>
